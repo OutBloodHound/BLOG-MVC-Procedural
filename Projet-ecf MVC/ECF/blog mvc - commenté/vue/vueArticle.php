@@ -27,12 +27,12 @@ ob_start()
     <?php if(isset($_SESSION['user'])) { ?>
     <div class="mt-4 text-light">
         <h3>Ajouter un commentaire:</h3>
-        <form method="post" action="article.php?id=<?= $id_article ?>" class="commentForm">
+        <form method="post" action="index.php?action=ajoutCommentaire&id=<?= $id_article ?>" class="commentForm">
             <textarea class="form-control mb-3 text-white commentBackgroundColor bg-dark" name="contenu" rows="1" placeholder="Votre commentaire..."></textarea>
             <button type="submit" class="btn buttonbBGindex">Publier</button>
         </form>
     </div>
-    <?php } else { ?>
+    <?php } else { ?>s
         <p class="mt-4 text-ligth">Connectez-vous pour commenter</p>
     <?php } ?>
     <div class="mt-4">

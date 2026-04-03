@@ -55,7 +55,7 @@ $categories = getAllCategories();
                     <div class="ms-auto me-md-5 d-flex flew-row gap-4">
                         <?php if(isset($_SESSION['user'])){?>
                             <a class="nav-link buttonbBG p-lg-2" href="logout.php">Deconnexion</a>
-                            <a class="nav-link buttonbBG p-lg-2" href="profile.php?id=<?=$_SESSION['user']['id']?>">Profile</a>
+                            <a class="nav-link buttonbBG p-lg-2" href="index.php?action=goToUserProfile&id=<?=$_SESSION['user']['id']?>">Profile</a>
                         <?php } else {?>
                             <a class="nav-link buttonbBG p-lg-2" href="index.php?action=connexion">Connexion</a>
                             <a class="nav-link buttonbBG p-lg-2" href="index.php?action=inscription">S'inscrire</a>

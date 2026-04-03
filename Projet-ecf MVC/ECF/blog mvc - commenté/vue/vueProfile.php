@@ -1,26 +1,8 @@
 <?php 
-ob_start();
-require_once 'function.php';
-require_once 'partials/header.php';
-
-$id = $_SESSION['user']['id'];
-$user = getUserById($id);
-
-if(isset($_POST) && !empty($_POST)){
-    $pseudo = htmlspecialchars($_POST['pseudo']);
-    $email = htmlspecialchars($_POST['email']);
-    $password = password_hash($_POST['password'], PASSWORD_BCRYPT);
-    $id_user = htmlspecialchars($_SESSION['user']['id']);
-    $userUpdate = userUpdate($pseudo, $email, $password, $id_user);
-
-    header('location: index.php');
-    exit;
-}
-
+ob_start() 
 ?>
-
 <div class="formBackground">
-    <form method="post">
+    <form method="post" action="index.php?action=modifyProfile&id=<?= $id_user?>">
         <h1 class="fontTitle mb-5">Hello <?= $user['pseudo']?></h1>
         <div class="form-group">
             <input type="text" class="form-control bg-secondary mb-4 " id="pseudo" placeholder="Enter Username" name="pseudo" value="<?= $user['pseudo'] ?>">
@@ -35,9 +17,6 @@ if(isset($_POST) && !empty($_POST)){
         <button type="submit" class="btn buttonbBGindex">Confirm</button>
     </form>
 </div>
+<?php $contenu = ob_get_clean(); ?>
 
-
-<?php
-require_once 'partials/footer.php';
-ob_end_flush();
-?>
+<?php require 'gabarit.php'; ?>

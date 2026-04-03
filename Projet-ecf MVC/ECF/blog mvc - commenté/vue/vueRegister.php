@@ -2,7 +2,7 @@
 ob_start() 
 ?>
 <div class="formBackground">
-    <form method="post" action="index.php?action=register">
+    <form method="post" action="index.php?action=register&id==<?= $id_user ?>">
         <h1 class="fontTitle mb-5">Welcome!</h1>
         <div class="form-group">
             <label for="pseudo" class="mb-3">Username</label>

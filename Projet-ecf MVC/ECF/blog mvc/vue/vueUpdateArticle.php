@@ -25,6 +25,9 @@ ob_start()
                     <?php echo $categorie['label'] ?>
                 </div>
             <?php } ?>
+            </div>
+        <button type="submit" class="btn buttonbBGindex mt-5">Publish</button>
+    </form>
 </div>
 <?php $contenu = ob_get_clean(); ?>
 

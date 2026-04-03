@@ -2,7 +2,7 @@
 ob_start() 
 ?>
 <div class="formBackground">
-    <form method="post" enctype="multipart/form-data" action="indexe.php?action=modifierArticle&id=<?= $id_article ?>">
+    <form method="post" enctype="multipart/form-data" action="index.php?action=modifierArticle&id=<?= $id_article ?>">
         <h1 class="fontTitle mb-5">Modifiez votre article</h1>
         <div class="form-group">
             <input type="text" class="form-control bg-secondary mb-4 " id="titre" placeholder="Title" name="titre" value="<?php echo htmlspecialchars($article['titre']) ?>">
@@ -25,6 +25,12 @@ ob_start()
                     <?php echo $categorie['label'] ?>
                 </div>
             <?php } ?>
+        </div>
+        <div class="d-flex justify-content-evenly">
+            <button type="submit" class="btn buttonbBGindex mt-5">Modifier</button>
+            <a href="index.php?action=supprArticle&id=<?= $id_article ?>" class="btn buttonbBGindex mt-5">Supprimer l'article</a>
+        </div>
+    </form>
 </div>
 <?php $contenu = ob_get_clean(); ?>
 

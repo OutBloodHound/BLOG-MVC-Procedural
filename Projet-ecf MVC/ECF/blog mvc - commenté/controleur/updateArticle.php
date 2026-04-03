@@ -40,7 +40,7 @@ if (isset($_POST) && !empty($_POST)) {
         // On génère un nouveau nom unique
         $image = uniqid() . '.' . $ext;
         // On déplace le nouveau fichier vers le dossier 'img/'
-        move_uploaded_file($_FILES['image']['tmp_name'], 'img/' . $image);
+        move_uploaded_file($_FILES['image']['tmp_name'], './asstets/img/' . $image);
     }
     
     // Sécurisation du titre et du contenu
